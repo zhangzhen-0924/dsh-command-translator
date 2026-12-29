@@ -1,0 +1,51 @@
+{
+  "name": "dsh-command-translator",
+  "version": "0.2.1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhangzhen-0924/dsh-command-translator.git"
+  },
+  "homepage": "https://github.com/zhangzhen-0924/dsh-command-translator#readme",
+  "bugs": { "url": "https://github.com/zhangzhen-0924/dsh-command-translator/issues" },
+  "keywords": ["dsh-plugin", "deepseek-harness", "powershell", "bash", "chinese"],
+  "description": "指令翻译官 · 实时解释 PowerShell 和 Bash 命令，显示影响与风险，按需分析执行目的。",
+  "type": "module",
+  "engines": { "dsh": "0.3.0-rc.4" },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./typert": "./lib/typert.host.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib/index.js", "lib/client.js", "lib/shared.js", "lib/typert.host.js", "lib/THIRD-PARTY.txt", "cordis.patch.yml", "README.md", "LICENSE"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-tool",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "pretest": "npm run build",
+    "test": "node --test tests/*.test.js",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.4"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.4",
+    "zod": "4.6.6",
+    "esbuild": "0.28.2",
+    "jsdom": "^28.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}
